@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tactix-ultimate
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: API_FOOTBALL_KEY
+        sync: false
+      - key: FOTMOB_PROVIDER_URL
+        sync: false
+      - key: FOTMOB_PROVIDER_TOKEN
+        sync: false
