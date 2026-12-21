@@ -31,7 +31,7 @@ app.get('/api/search',async(req,res)=>{
     const out={query:q,results:[],sources:[]};
     if(provider==='api'||provider==='both'){
       try{
-        const d=await apiFootball(`/players?search=${encodeURIComponent(q)}&season=${new Date().getFullYear()}`);
+       const d=await apiFootball(`/players/profiles?search=${encodeURIComponent(q)}`);
         out.sources.push({name:'API-Football',available:true});
         out.results.push(...(d.response||[]).map(x=>({source:'API-Football',id:x.player?.id,name:x.player?.name,age:x.player?.age,nationality:x.player?.nationality,photo:x.player?.photo,position:x.statistics?.[0]?.games?.position,team:x.statistics?.[0]?.team?.name,league:x.statistics?.[0]?.league?.name,statistics:x.statistics?.[0]||{}})));
       }catch(e){out.sources.push({name:'API-Football',available:false,error:e.message});}
